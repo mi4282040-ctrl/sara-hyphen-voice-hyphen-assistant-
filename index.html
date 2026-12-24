@@ -1,0 +1,102 @@
+
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sara Voice Assistant</title>
+<style>
+body {
+  background: #090d1b;
+  color: white;
+  font-family: Arial, sans-serif;
+  text-align: center;
+  padding: 40px 15px;
+}
+h1 { color: #66e8ff; }
+button {
+  padding: 18px 28px;
+  border: none;
+  border-radius: 30px;
+  background: #00c8ff;
+  font-size: 18px;
+  cursor: pointer;
+}
+#reply {
+  margin-top: 30px;
+  line-height: 1.7;
+}
+</style>
+</head>
+<body>
+
+<h1>🤖 SARA AI</h1>
+<p>Your Personal Voice Assistant</p>
+<button onclick="listen()">🎤 Talk to Sara</button>
+<div id="reply">Hello Boss! Main Sara hoon.</div>
+
+<script>
+const output = document.getElementById("reply");
+
+function speak(message) {
+  speechSynthesis.cancel();
+  const speech = new SpeechSynthesisUtterance(message);
+  speech.lang = "hi-IN";
+  speechSynthesis.speak(speech);
+  output.textContent = message;
+}
+
+function listen() {
+  const Recognition =
+    window.SpeechRecognition ||
+    window.webkitSpeechRecognition;
+
+  if (!Recognition) {
+    output.textContent = "Speech recognition not supported.";
+    return;
+  }
+
+  const recognition = new Recognition();
+  recognition.lang = "hi-IN";
+
+  recognition.onresult = function(event) {
+    const command =
+      event.results[0][0].transcript.toLowerCase();
+
+    if (command.includes("hello") ||
+        command.includes("हेलो")) {
+      speak("Hello Boss! Main Sara hoon.");
+
+    } else if (command.includes("time") ||
+               command.includes("समय")) {
+      speak("Abhi samay hai " +
+        new Date().toLocaleTimeString("hi-IN"));
+
+    } else if (command.includes("youtube") ||
+               command.includes("यूट्यूब")) {
+      speak("YouTube khol rahi hoon Boss.");
+      window.open("https://youtube.com", "_blank");
+
+    } else if (command.includes("google") ||
+               command.includes("गूगल")) {
+      speak("Google khol rahi hoon Boss.");
+      window.open("https://google.com", "_blank");
+
+    } else if (command.includes("goodbye") ||
+               command.includes("बाय")) {
+      speak("Goodbye Boss!");
+
+    } else {
+      speak("Boss, yeh command abhi mujhe nahi aati.");
+    }
+  };
+
+  recognition.onerror = function(event) {
+    output.textContent = "Mic error: " + event.error;
+  };
+
+  recognition.start();
+}
+</script>
+</body>
+</html>
