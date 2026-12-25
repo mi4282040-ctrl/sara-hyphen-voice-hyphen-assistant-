@@ -27,10 +27,28 @@ button {
   margin-top: 30px;
   line-height: 1.7;
 }
+.ai-orb {
+  width: 180px;
+  height: 180px;
+  margin: 30px auto;
+  border-radius: 50%;
+  border: 5px solid #00ffcc;
+  border-top-color: transparent;
+  box-shadow: 0 0 35px #00ffcc;
+  animation: spin 3s linear infinite;
+}
+
+@keyframes spin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+  
 </style>
 </head>
 <body>
 
+<div class="ai-orb"></div>
+  
 <h1>🤖 SARA AI</h1>
 <p>Your Personal Voice Assistant</p>
 <button onclick="listen()">🎤 Talk to Sara</button>
